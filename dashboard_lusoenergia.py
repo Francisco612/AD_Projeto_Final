@@ -521,7 +521,7 @@ with st.sidebar:
 # PÁGINA 1: VISÃO GERAL, FATURAÇÃO & QUALIDADE DOS DADOS
 # ==============================================================================
 if pagina == "1. Visão Geral & Faturação":
-    st.title("📊 Visão Geral, Faturação & Qualidade dos Dados")
+    st.title("Visão Geral, Faturação & Qualidade dos Dados")
     st.caption("Resumo executivo do consumo, custo estimado e integridade das leituras do contador inteligente.")
 
     custo_medio_mensal = meta["consumo_medio_diario"] * 30.0 * preco_kwh_ativo
@@ -644,7 +644,7 @@ if pagina == "1. Visão Geral & Faturação":
 # PÁGINA 2: PADRÕES DE CONSUMO & PERFIS DE CLIENTE (PCA / t-SNE)
 # ==============================================================================
 elif pagina == "2. Padrões & Perfis de Cliente":
-    st.title("📈 Padrões de Consumo & Perfis de Cliente")
+    st.title("Padrões de Consumo & Perfis de Cliente")
     st.caption("Análise de sazonalidade e segmentação dos hábitos diários (Dia Útil vs. Fim de Semana).")
 
     with st.container(border=True):
@@ -758,7 +758,7 @@ elif pagina == "2. Padrões & Perfis de Cliente":
 # PÁGINA 3: PREVISÃO DO DIA SEGUINTE
 # ==============================================================================
 elif pagina == "3. Previsão de Consumo":
-    st.title("🔮 Previsão de Compra de Energia (Dia Seguinte)")
+    st.title("Previsão de Compra de Energia (Dia Seguinte)")
     st.caption("Estimativa diária para planeamento de compra de energia no mercado grossista.")
 
     df_metricas, df_preds, df_vars = executar_modelo_parte3(df_diario)
@@ -844,7 +844,7 @@ elif pagina == "3. Previsão de Consumo":
 # PÁGINA 4: SALA DE CONTROLO — MONITORIZAÇÃO EM TEMPO REAL
 # ==============================================================================
 elif pagina == "4. Sala de Controlo (Tempo Real)":
-    st.title("🚨 Sala de Controlo: Monitorização em Tempo Real")
+    st.title("Sala de Controlo: Monitorização em Tempo Real")
     st.caption("Deteção online de picos anómalos (Welford / EWMA / Z-Score) com diagnóstico automático de circuito.")
 
     p1, p2, p3, _ = st.columns([1, 1, 1, 1.4])
@@ -961,7 +961,7 @@ elif pagina == "4. Sala de Controlo (Tempo Real)":
         st.plotly_chart(fig_st, use_container_width=True)
 
     if not res["tabela_alarmes_dia"].empty:
-        st.subheader(f"📋 Diagnóstico dos {len(res['tabela_alarmes_dia'])} Minutos em Alarme ({dia_sel_str})")
+        st.subheader(f"Diagnóstico dos {len(res['tabela_alarmes_dia'])} Minutos em Alarme ({dia_sel_str})")
         st.dataframe(res["tabela_alarmes_dia"], use_container_width=True, hide_index=True)
     else:
         st.info("Nenhum pico anómalo registado neste dia com os parâmetros atuais.")
